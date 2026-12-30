@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>পাল বাবু Gaming Hub</title>
+  <style>
+    :root { --bg:#090d18; --panel:#121a2b; --cyan:#00e5ff; --pink:#ff3d81; --text:#f4f7ff; --muted:#a8b3ca; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif; color:var(--text); background:radial-gradient(circle at 80% 5%,#20235a 0,transparent 32%),radial-gradient(circle at 10% 50%,#102b42 0,transparent 30%),var(--bg); min-height:100vh; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:18px 7%; border-bottom:1px solid #263149; background:#090d18d9; position:sticky; top:0; backdrop-filter:blur(12px); z-index:2; }
+    .logo { font-weight:900; letter-spacing:1px; font-size:1.15rem; color:var(--cyan); text-shadow:0 0 18px #00e5ff66; }
+    nav a { color:var(--muted); text-decoration:none; margin-left:18px; font-size:.92rem; }
+    nav a:hover { color:var(--cyan); }
+    main { width:min(1100px,90%); margin:auto; }
+    .hero { padding:76px 0 54px; text-align:center; }
+    .tag { display:inline-block; border:1px solid #00e5ff66; color:var(--cyan); background:#00e5ff12; padding:7px 14px; border-radius:30px; font-size:.82rem; }
+    h1 { font-size:clamp(2.3rem,7vw,5rem); line-height:1.08; margin:20px 0 12px; font-weight:950; }
+    h1 span { background:linear-gradient(90deg,var(--cyan),#8c7bff,var(--pink)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero p { max-width:620px; margin:0 auto 25px; color:var(--muted); line-height:1.7; }
+    .btn { display:inline-block; padding:12px 20px; border:0; border-radius:10px; background:linear-gradient(100deg,#00bcd4,#536dfe); color:white; font-weight:800; text-decoration:none; cursor:pointer; box-shadow:0 8px 25px #00bcd433; }
+    section { padding:24px 0 48px; }
+    .section-title { font-size:1.6rem; margin:0 0 18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .card { background:linear-gradient(145deg,#172238,#101727); border:1px solid #293751; border-radius:17px; padding:20px; box-shadow:0 12px 30px #0003; }
+    .emoji { font-size:2rem; }
+    .card h3 { margin:10px 0 6px; }
+    .card p { color:var(--muted); font-size:.92rem; line-height:1.55; min-height:44px; }
+    .small-btn { background:#1c2a42; border:1px solid #3b5277; color:var(--cyan); padding:9px 13px; border-radius:8px; cursor:pointer; font-weight:700; }
+    .game { text-align:center; }
+    #score { font-size:2.4rem; color:var(--cyan); font-weight:900; margin:8px; }
+    #tap { width:150px; height:150px; border-radius:50%; border:4px solid #7af3ff; background:radial-gradient(circle at 35% 30%,#ff75a7,#8c35ed 55%,#17264a); color:white; font-size:1.15rem; font-weight:900; box-shadow:0 0 35px #00d9ff55; cursor:pointer; }
+    #tap:active { transform:scale(.94); }
+    footer { border-top:1px solid #263149; text-align:center; padding:25px 10px; color:var(--muted); font-size:.88rem; }
+    @media(max-width:520px) { header { padding:15px 5%; } nav a { margin-left:9px; font-size:.8rem; } .hero { padding-top:55px; } }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ PAL BABU GAMING</div>
+  <nav><a href="#games">গেমস</a><a href="#tapgame">খেলো</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="tag">🎮 WELCOME TO MY GAMING ZONE</div>
+    <h1>PLAY. WIN. <span>REPEAT.</span></h1>
+    <p>পাল বাবু Gaming Hub-এ স্বাগতম! এখানে গেমিং আপডেট দেখো, পছন্দের গেম বেছে নাও, আর ছোট্ট Tap Challenge খেলো।</p>
+    <a class="btn" href="#games">EXPLORE GAMES</a>
+  </div>
+
+  <section id="games">
+    <h2 class="section-title">🔥 জনপ্রিয় গেমস</h2>
+    <div class="grid">
+      <article class="card"><div class="emoji">🔫</div><h3>Free Fire MAX</h3><p>Battle royale গেমিং, স্কোয়াড আর মজার ম্যাচের দুনিয়া।</p><button class="small-btn" onclick="showInfo('Free Fire MAX','এটি একটি গেমের পরিচিতি কার্ড। গেমটি খেলতে অফিসিয়াল অ্যাপ ব্যবহার করো।')">বিস্তারিত</button></article>
+      <article class="card"><div class="emoji">🏎️</div><h3>Racing Zone</h3><p>দ্রুতগতির গাড়ি আর রেসিং চ্যালেঞ্জের মজা।</p><button class="small-btn" onclick="showInfo('Racing Zone','তোমার পছন্দের রেসিং গেম বেছে নিয়ে খেলো।')">বিস্তারিত</button></article>
+      <article class="card"><div class="emoji">🧩</div><h3>Puzzle World</h3><p>মাথা খাটাও, ধাঁধা সমাধান করো, নতুন কিছু শেখো।</p><button class="small-btn" onclick="showInfo('Puzzle World','ধাঁধা ও লজিক গেম দিয়ে মস্তিষ্কের অনুশীলন করো।')">বিস্তারিত</button></article>
+    </div>
+  </section>
+
+  <section id="tapgame">
+    <div class="card game">
+      <div class="tag">⚡ MINI GAME</div>
+      <h2 class="section-title">১০ সেকেন্ড Tap Challenge</h2>
+      <p>শুরু চাপো, তারপর ১০ সেকেন্ডে যতবার পারো বাটনে ট্যাপ করো!</p>
+      <div id="score">0</div>
+      <div id="status" style="color:var(--muted);margin-bottom:15px">প্রস্তুত?</div>
+      <button class="small-btn" id="start" onclick="startGame()">শুরু করো</button>
+      <div style="height:18px"></div>
+      <button id="tap" onclick="tapScore()" disabled>TAP!</button>
+    </div>
+  </section>
+</main>
+<footer>© 2026 PAL BABU GAMING HUB · Made for fun 🎮</footer>
+<script>
+  let score = 0, playing = false, timer = null;
+  function showInfo(title, message) { alert(title + "\\n\\n" + message); }
+  function startGame() {
+    if (playing) return;
+    score = 0; playing = true;
+    document.getElementById('score').textContent = score;
+    document.getElementById('status').textContent = 'সময় চলছে… দ্রুত ট্যাপ করো!';
+    document.getElementById('tap').disabled = false;
+    document.getElementById('start').disabled = true;
+    let left = 10;
+    document.getElementById('status').textContent = 'বাকি সময়: ' + left + ' সেকেন্ড';
+    timer = setInterval(() => {
+      left--;
+      document.getElementById('status').textContent = left > 0 ? 'বাকি সময়: ' + left + ' সেকেন্ড' : 'সময় শেষ! তোমার স্কোর: ' + score;
+      if (left <= 0) {
+        clearInterval(timer); playing = false;
+        document.getElementById('tap').disabled = true;
+        document.getElementById('start').disabled = false;
+        document.getElementById('start').textContent = 'আবার খেলো';
+      }
+    }, 1000);
+  }
+  function tapScore() {
+    if (!playing) return;
+    score++;
+    document.getElementById('score').textContent = score;
+  }
+</script>
+</body>
+</html>
